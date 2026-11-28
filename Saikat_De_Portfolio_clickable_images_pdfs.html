@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saikat De — Full-stack developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#f3f5fc;--surface:rgba(255,255,255,.78);--solid:#fff;--ink:#0f1b38;--muted:#566486;--line:rgba(36,87,214,.16);--accent:#2457d6;--accent2:#7b4dff;--accent3:#12b5cb;--accent-ink:#fff;--soft:rgba(36,87,214,.09);--code:#eef2fb;--grad:linear-gradient(120deg,#2457d6 0%,#7b4dff 55%,#12b5cb 100%);--shadow:0 1px 2px rgba(15,27,56,.05),0 14px 40px rgba(36,60,140,.10);--glow:0 10px 30px rgba(36,87,214,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d1c;--surface:rgba(20,31,58,.68);--solid:#111b33;--ink:#eaf0fc;--muted:#a1b1d0;--line:rgba(138,174,255,.18);--accent:#8aaeff;--accent2:#a98bff;--accent3:#3fd6e8;--accent-ink:#071026;--soft:rgba(138,174,255,.12);--code:#080f1e;--grad:linear-gradient(120deg,#8aaeff 0%,#a98bff 55%,#3fd6e8 100%);--shadow:0 14px 40px rgba(0,0,0,.35);--glow:0 10px 34px rgba(138,174,255,.28)}}
+:root[data-theme="dark"]{--bg:#070d1c;--surface:rgba(20,31,58,.68);--solid:#111b33;--ink:#eaf0fc;--muted:#a1b1d0;--line:rgba(138,174,255,.18);--accent:#8aaeff;--accent2:#a98bff;--accent3:#3fd6e8;--accent-ink:#071026;--soft:rgba(138,174,255,.12);--code:#080f1e;--grad:linear-gradient(120deg,#8aaeff 0%,#a98bff 55%,#3fd6e8 100%);--shadow:0 14px 40px rgba(0,0,0,.35);--glow:0 10px 34px rgba(138,174,255,.28)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 16.5px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);
+background-image:radial-gradient(60rem 40rem at 85% -10%,rgba(123,77,255,.20),transparent 60%),radial-gradient(50rem 34rem at -10% 10%,rgba(18,181,203,.18),transparent 60%),radial-gradient(40rem 30rem at 60% 70%,rgba(36,87,214,.10),transparent 60%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--solid);z-index:12}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:14}
+@supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}@keyframes grow{to{transform:scaleX(1)}}}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:13;background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.brand{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{position:relative;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;padding:7px 12px;border-radius:999px;transition:color .2s,background .2s}
+nav a:hover{background:var(--soft);color:var(--ink)}
+.hero{padding:96px 0 84px;display:grid;grid-template-columns:1.45fr 1fr;gap:48px;align-items:center}
+.role{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--accent);font-weight:600;font-size:14.5px}
+.role::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+h1{font-size:clamp(46px,8vw,86px);font-weight:800;letter-spacing:-.035em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.lede{font-size:19.5px;color:var(--muted);max-width:52ch;margin:20px 0 32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(123,77,255,.4)}
+.btn.sec{color:var(--ink);background:var(--surface);border-color:var(--line);backdrop-filter:blur(8px)}
+.btn.sec:hover{transform:translateY(-2px);border-color:var(--accent)}
+.facts{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.facts::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:var(--grad);opacity:.55;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.avatar{width:64px;height:64px;border-radius:18px;background:var(--grad);color:#fff;display:grid;place-items:center;font:800 24px "Bricolage Grotesque",sans-serif;margin-bottom:20px;box-shadow:var(--glow)}
+.facts dl{margin:0;display:grid;gap:15px}
+.facts dt{font-size:13.5px;color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+section{padding:80px 0}
+.head{margin-bottom:34px}
+h2{font-size:clamp(30px,4.5vw,42px);font-weight:800;letter-spacing:-.02em;display:inline-block;position:relative}
+h2::after{content:"";display:block;height:4px;width:56px;border-radius:4px;background:var(--grad);margin-top:12px}
+.head p{margin:14px 0 0;color:var(--muted);max-width:60ch}
+.proj,.card,.tl li .box{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.proj{padding:36px;margin-bottom:30px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.proj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad)}
+.proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj h3{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{background:var(--soft);border:1px solid var(--line);color:var(--accent);font-size:13.5px;font-weight:600;padding:5px 13px;border-radius:999px;transition:background .2s,color .2s}
+.chips span:hover{background:var(--accent);color:var(--accent-ink)}
+.proj ul{margin:0 0 6px;padding-left:20px}
+.proj li{margin:9px 0}
+.proj li::marker{color:var(--accent2)}
+.sub2{font-size:17px;font-weight:700;margin:32px 0 14px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.slot{margin:0;aspect-ratio:16/10;border:2px dashed var(--line);border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:10px;overflow:hidden;transition:border-color .2s,transform .2s}
+.slot:hover{border-color:var(--accent);transform:translateY(-3px)}
+.slot .image-link{display:block;width:100%;height:100%;cursor:zoom-in}.slot .image-link img{width:100%;height:100%;object-fit:cover;display:block}
+.pdf{display:flex;align-items:center;gap:16px;border:2px dashed var(--line);border-radius:14px;padding:16px 18px;background:var(--soft);transition:border-color .2s}
+.pdf:hover{border-color:var(--accent)}
+.pdf .ico{font:700 12px "IBM Plex Mono",monospace;background:var(--grad);color:#fff;border-radius:8px;padding:10px 11px}
+.pdf div{flex:1;color:var(--muted);font-size:14.5px}
+.pdf b{display:block;color:var(--ink);font-size:15.5px}
+.pdf a{font-weight:600;font-size:14.5px;white-space:nowrap;text-decoration:none;padding:8px 16px;border-radius:10px;border:1px solid var(--accent)}
+.pdf a:hover{background:var(--accent);color:var(--accent-ink)}
+.demo{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px}
+.demo label{display:block;font-weight:600;margin-bottom:9px}
+.demo input{width:100%;font:inherit;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--solid);color:var(--ink)}
+.demo .out{margin-top:14px;font:400 13px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;word-break:break-all;min-height:3.6em;color:var(--accent3)}
+.demo small{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+.card{padding:26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad);opacity:.85}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--grad)}
+.tl li{position:relative;padding-bottom:22px}
+.tl li::before{content:"";position:absolute;left:-30px;top:20px;width:17px;height:17px;border-radius:50%;background:var(--solid);border:4px solid var(--accent2)}
+.tl .box{padding:20px 24px;transition:transform .3s}
+.tl li:hover .box{transform:translateX(5px)}
+.tl b{display:block;font:700 19px "Bricolage Grotesque",sans-serif}
+.tl span{color:var(--muted)}
+.cta{border-radius:26px;padding:48px;background:var(--grad);color:#fff;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;box-shadow:var(--glow)}
+.cta h2{color:#fff}.cta h2::after{background:#fff;opacity:.7}
+.cta .sub{color:rgba(255,255,255,.88)}
+.cta .btn{background:#fff;color:#2036a8}
+.cta .btn:hover{transform:translateY(-2px)}
+footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:780px){.hero{grid-template-columns:1fr;padding:56px 0}.gallery{grid-template-columns:1fr}nav a{padding:7px 8px;font-size:14px}.proj{padding:24px}.cta{padding:30px}section{padding:56px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top">Saikat De</a>
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+<div class="hero">
+<div>
+<p class="role">Full-stack developer </p>
+<h1>Saikat De</h1>
+<p class="lede">I’m a computer science student in Kolkata who builds full-stack web applications with security and AI in mind. I’m looking for an internship or an entry-level software developer role.</p>
+<div class="btns"><a class="btn pri" href="#projects">View projects</a><a class="btn sec" href="#contact">Get in touch</a></div>
+</div>
+<aside class="facts" aria-label="Quick facts"><div class="avatar" aria-hidden="true">SD</div><dl>
+<div><dt>Studying</dt><dd>B.Tech, Computer Science &amp; Engineering</dd></div>
+<div><dt>University</dt><dd>Institute of Engineering &amp; Management, Kolkata</dd></div>
+<div><dt>Graduating</dt><dd>2027</dd></div>
+<div><dt>Location</dt><dd>Kolkata, West Bengal</dd></div>
+</dl></aside>
+</div>
+</div>
+
+<section id="projects"><div class="wrap">
+<div class="head"><h2>Projects</h2><p>Two full-stack projects, one focused on privacy and one on emergency response.</p></div>
+
+<article class="proj reveal" id="secure-vault">
+<h3>Secure Vault</h3>
+<p class="sub">Zero-knowledge encrypted notes app</p>
+<div class="chips"><span>JavaScript</span><span>Web Crypto API</span><span>Node.js</span><span>Express</span><span>MySQL</span></div>
+<ul>
+<li>Notes are encrypted in the browser with AES-256, so the server never sees readable data.</li>
+<li>Sign-in uses PBKDF2 key derivation and SHA-256 hashing.</li>
+<li>RSA-based key management supports multi-device access and password recovery.</li>
+</ul>
+
+<h4 class="sub2">Try the encryption</h4>
+<div class="demo">
+<label for="note">Type a private note</label>
+<input id="note" type="text" value="My secret note" autocomplete="off">
+<div class="out" id="out" aria-live="polite"></div>
+<small>Your browser encrypts the note with AES-256 before anything leaves it. This is what a zero-knowledge server would store.</small>
+</div>
+
+<h4 class="sub2">Screenshots</h4>
+<div class="gallery">
+<figure class="slot" id="sv-img-1"><a class="image-link" href="image/login.png" target="_blank" rel="noopener" aria-label="Open full-size image: Secure Vault login page"><img src="image/login.png" alt="Secure Vault login page"></a></figure>
+<figure class="slot" id="sv-img-2"><a class="image-link" href="image/note.png" target="_blank" rel="noopener" aria-label="Open full-size image: Secure Vault encrypted notes"><img src="image/note.png" alt="Secure Vault encrypted notes"></a></figure>
+<figure class="slot" id="sv-img-3"><a class="image-link" href="image/recovery.png" target="_blank" rel="noopener" aria-label="Open full-size image: Secure Vault recovery password"><img src="image/recovery.png" alt="Secure Vault recovery password"></a></figure>
+</div>
+
+<h4 class="sub2">Project document</h4>
+<div class="pdf"><span class="ico">PDF</span><div><b>Secure Vault report</b><span>Project report (PDF)</span></div><a href="docs/secure-vault-report.pdf" id="sv-pdf" target="_blank" rel="noopener">Open PDF</a></div>
+</article>
+
+<article class="proj reveal" id="disaster">
+<h3>AI Disaster Management System</h3>
+<p class="sub">Disaster, shelter and resource management with live maps</p>
+<div class="chips"><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Python</span><span>React Leaflet</span></div>
+<ul>
+<li>Tracks disasters, emergency shelters and resources on interactive live maps.</li>
+<li>AI-assisted risk analysis and resource allocation based on severity, availability, quantity and geographical distance.</li>
+<li>Distance-based shelter and resource recommendations, with authenticated CRUD operations and protected routes.</li>
+</ul>
+
+<h4 class="sub2">Screenshots</h4>
+
+<div class="gallery">
+  <figure class="slot" id="dm-img-1">
+    <a class="image-link" href="image/dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size image: AI disaster management dashboard"><img src="image/dashboard.png" alt="AI disaster management dashboard"></a>
+  </figure>
+
+  <figure class="slot" id="dm-img-2">
+    <a class="image-link" href="image/live-map.png" target="_blank" rel="noopener" aria-label="Open full-size image: Live disaster map"><img src="image/live-map.png" alt="Live disaster map"></a>
+  </figure>
+
+  <figure class="slot" id="dm-img-3">
+    <a class="image-link" href="image/shelters.png" target="_blank" rel="noopener" aria-label="Open full-size image: Emergency shelters"><img src="image/shelters.png" alt="Emergency shelters"></a>
+  </figure>
+</div>
+
+
+<h4 class="sub2">Project document</h4>
+<div class="pdf"><span class="ico">PDF</span><div><b>AI Disaster Management System report</b><span>Project report (PDF)</span></div><a href="docs/ai-disaster-management-report.pdf" id="dm-pdf" target="_blank" rel="noopener">Open PDF</a></div>
+</article>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<div class="head"><h2>Skills</h2></div>
+<div class="grid">
+<div class="reveal card"><h3>Languages</h3><p>Java, Python, C</p></div>
+<div class="reveal card"><h3>Web</h3><p>HTML, CSS, JavaScript, Node.js, Express, React, FastAPI</p></div>
+<div class="reveal card"><h3>Databases</h3><p>MySQL, SQLite, PostgreSQL</p></div>
+<div class="reveal card"><h3>Core subjects</h3><p>DBMS, Operating Systems, Data Structures and Algorithms</p></div>
+</div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<div class="head"><h2>Education</h2></div>
+<ul class="tl">
+<li><div class="box"><b>B.Tech, Computer Science &amp; Engineering</b><span>Institute of Engineering &amp; Management, Kolkata · 2023 – 2027 (expected)<br>CGPA 7.7/10 up to 6th semester</span></div></li>
+<li><div class="box"><b>Class XII (Higher Secondary)</b><span>Arambagh High School, WBCHSE · 2023 · 81.2%</span></div></li>
+<li><div class="box"><b>Class X (Secondary)</b><span>Arambagh High School, WBBSE · 2021 · 89.2%</span></div></li>
+</ul>
+</div></section>
+
+<section id="certifications"><div class="wrap">
+<div class="head"><h2>Certifications</h2></div>
+<div class="grid">
+<div class="reveal card"><h3>Cyber Security Fundamentals</h3><p>Coursera, University of London</p></div>
+<div class="reveal card"><h3>AI Fundamentals</h3><p>Infosys</p></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="cta reveal">
+<div><h2>Let’s talk</h2><p class="sub">Open to internships and entry-level software developer roles.</p></div>
+<a class="btn pri" href="mailto:saikat.de124@gmail.com">saikat.de124@gmail.com</a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">© Saikat De · Kolkata, West Bengal</div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var els=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add("in")})}
+})();
+(function(){
+  var input=document.getElementById('note'),out=document.getElementById('out'),key=null,run=0;
+  function b64(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+  async function enc(){
+    var id=++run,t=input.value;
+    if(!t){out.textContent='';return}
+    try{
+      if(!key)key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt']);
+      var iv=crypto.getRandomValues(new Uint8Array(12));
+      var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(t));
+      if(id===run)out.textContent=b64(iv)+b64(ct);
+    }catch(e){out.textContent='Encryption needs a browser with Web Crypto support.'}
+  }
+  input.addEventListener('input',enc);enc();
+})();
+</script>
+</body>
+</html>
